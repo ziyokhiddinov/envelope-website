@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f4ef">
 <meta name="description" content="Create a thoughtful digital letter with ENVELOPE. Let your feelings unfold.">
-<title>ENVELOPE — Let your feelings unfold · MVP 0.7.1</title>
-<!-- ENVELOPE MVP v0.7.1: sender-authored letters, themed opening and recipient delivery -->
+<title>ENVELOPE — Let your feelings unfold · MVP 0.8</title>
+<!-- ENVELOPE MVP v0.8: style-specific letter framing, typography and recipient finale -->
 <style>
 :root{
   --ivory:#f8f4ef;--paper:#fffdfa;--taupe:#b9a99a;--ink:#292725;
@@ -378,6 +378,75 @@ a{color:inherit}
 .creator-credit strong{font-weight:600;color:#6e6259}
 #messageCount{font-variant-numeric:tabular-nums}
 
+
+
+/* ENVELOPE 0.8 — genuinely distinct stationery for every writing style */
+.letter-paper[data-style="Heartfelt"]{font-family:Georgia,"Times New Roman",serif;border-left:5px solid var(--theme-accent);background:linear-gradient(110deg,#fffdfa,#fffaf4)}
+.letter-paper[data-style="Heartfelt"] #previewText,.letter-paper[data-style="Heartfelt"] #recipientText{font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1.95;letter-spacing:.005em}
+.letter-paper[data-style="Heartfelt"] h4{font-family:Georgia,serif;font-weight:400;font-size:27px}
+.letter-paper[data-style="Romantic"]{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif;border:1px solid color-mix(in srgb,var(--theme-accent),white 55%);outline:1px solid color-mix(in srgb,var(--theme-accent),white 72%);outline-offset:-7px;border-radius:18px 3px 18px 3px;background:linear-gradient(145deg,#fffaf9,#fff5f6)}
+.letter-paper[data-style="Romantic"] h4{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif;font-style:italic;font-weight:400;font-size:30px;letter-spacing:.01em}
+.letter-paper[data-style="Romantic"] #previewText,.letter-paper[data-style="Romantic"] #recipientText{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif;font-style:italic;font-size:14px;line-height:2.05;text-align:center;color:#55424b}
+.letter-paper[data-style="Romantic"] .signature{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif;font-style:italic;font-size:17px}
+.letter-paper[data-style="Minimal"]{font-family:Arial,Helvetica,sans-serif;border:1px solid #dedfd9;border-top:1px solid var(--theme-accent);box-shadow:none;background:#fff}
+.letter-paper[data-style="Minimal"] h4{font-family:Arial,Helvetica,sans-serif;text-align:left;font-weight:600;font-size:19px;letter-spacing:-.02em;color:#39473f}
+.letter-paper[data-style="Minimal"] .letter-mark,.letter-paper[data-style="Minimal"] .letter-rule{display:none}
+.letter-paper[data-style="Minimal"] .letter-meta{text-align:left;font-size:8px;letter-spacing:.13em}
+.letter-paper[data-style="Minimal"] #previewText,.letter-paper[data-style="Minimal"] #recipientText{font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.7;text-align:left;color:#343a36}
+.letter-paper[data-style="Minimal"] .letter-footer{text-align:left;border-top:0;padding-top:0;letter-spacing:.12em}
+.letter-paper[data-style="Playful"]{font-family:"Trebuchet MS",Arial,sans-serif;border:2px dashed var(--theme-accent);border-radius:18px 5px 18px 5px;background:radial-gradient(circle at 100% 0,var(--theme-soft),transparent 38%),#fffdfa;transform:rotate(-.35deg)}
+.letter-paper[data-style="Playful"] h4{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700;font-size:24px;text-align:left;letter-spacing:-.025em}
+.letter-paper[data-style="Playful"] .letter-mark{border-radius:12px 50% 50% 50%;transform:rotate(-12deg)}
+.letter-paper[data-style="Playful"] #previewText,.letter-paper[data-style="Playful"] #recipientText{font-family:"Trebuchet MS",Arial,sans-serif;font-size:14px;line-height:1.8;color:#494137}
+.letter-paper[data-style="Playful"] .signature{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700}
+.letter-paper[data-style="Poetic"]{font-family:"Palatino Linotype",Palatino,Georgia,serif;border-left:1px solid var(--theme-accent);border-right:1px solid var(--theme-accent);background:linear-gradient(90deg,var(--theme-soft),#fffdfa 15%,#fffdfa 85%,var(--theme-soft))}
+.letter-paper[data-style="Poetic"] h4{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-weight:400;font-size:29px;letter-spacing:-.025em}
+.letter-paper[data-style="Poetic"] #previewText,.letter-paper[data-style="Poetic"] #recipientText{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-size:14px;line-height:2.05;text-align:center;letter-spacing:.012em;color:#514653}
+.letter-paper[data-style="Poetic"] .signature{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic}
+.letter-paper[data-style="Gratitude"]{font-family:"Palatino Linotype",Palatino,Georgia,serif;border-left:6px solid #718361;border-top:1px solid #d8dfcf;background:linear-gradient(135deg,#fffffb,#f6f8f0)}
+.letter-paper[data-style="Gratitude"] h4{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:25px;color:#536b48}
+.letter-paper[data-style="Gratitude"] .letter-mark{border-radius:8px 50% 8px 50%;background:#edf3e7;color:#5d754e}
+.letter-paper[data-style="Gratitude"] #previewText,.letter-paper[data-style="Gratitude"] #recipientText{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-size:14px;line-height:1.95;color:#485344}
+.letter-paper[data-style="Formal"]{font-family:Cambria,"Times New Roman",serif;border:3px double #718093;outline:1px solid #d4dce4;outline-offset:-8px;border-radius:0;background:#fff}
+.letter-paper[data-style="Formal"] h4{font-family:Cambria,"Times New Roman",serif;font-style:normal;font-weight:600;font-size:22px;letter-spacing:.015em;color:#40556c;text-align:left}
+.letter-paper[data-style="Formal"] .letter-mark{border-radius:0;background:#eff2f5;color:#40556c;border:1px solid #cbd4de}
+.letter-paper[data-style="Formal"] #previewText,.letter-paper[data-style="Formal"] #recipientText{font-family:Cambria,"Times New Roman",serif;font-size:14px;line-height:1.9;text-align:justify;color:#37424f}
+.letter-paper[data-style="Formal"] .signature{font-family:Cambria,"Times New Roman",serif;font-style:normal;font-size:14px;text-align:left;color:#40556c}
+.letter-paper .signature{white-space:pre-line}
+.style-framing-note{display:block;margin-top:5px;color:#85796f;font-size:10px;line-height:1.5}
+/* Occasion art in the finale: one distinct illustration per selected occasion. */
+.finale-art{display:none;position:absolute;z-index:6;left:50%;top:50%;width:min(68%,190px);height:min(68%,190px);transform:translate(-50%,-50%);overflow:visible;color:#fff5e8;filter:drop-shadow(0 0 18px currentColor);pointer-events:none}
+.feel-journey[data-occasion="Birthday"] .finale-art[data-for="Birthday"],
+.feel-journey[data-occasion="Friendship"] .finale-art[data-for="Friendship"],
+.feel-journey[data-occasion="Appreciation"] .finale-art[data-for="Appreciation"],
+.feel-journey[data-occasion="Congratulations"] .finale-art[data-for="Congratulations"],
+.feel-journey[data-occasion="Just because"] .finale-art[data-for="Just because"],
+.feel-journey[data-occasion="A personal surprise"] .finale-art[data-for="A personal surprise"]{display:block;animation:finaleIconArrive .9s cubic-bezier(.16,.8,.24,1) both}
+.feel-journey[data-occasion="Birthday"] .finale-art{color:#ffdfab}
+.feel-journey[data-occasion="Friendship"] .finale-art{color:#c4eddb}
+.feel-journey[data-occasion="Appreciation"] .finale-art{color:#e2f0cb}
+.feel-journey[data-occasion="Congratulations"] .finale-art{color:#f8df9c}
+.feel-journey[data-occasion="Just because"] .finale-art{color:#edc8dd}
+.feel-journey[data-occasion="A personal surprise"] .finale-art{color:#dbc8fa}
+@keyframes finaleIconArrive{0%{opacity:0;transform:translate(-50%,-42%) scale(.6) rotate(-9deg)}65%{opacity:1;transform:translate(-50%,-52%) scale(1.06) rotate(2deg)}100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}}
+.feel-journey[data-style="Romantic"] .feel-title{font-family:"Palatino Linotype","Book Antiqua",Palatino,serif;font-style:italic;font-weight:400}
+.feel-journey[data-style="Romantic"] .feel-copy{font-family:"Palatino Linotype",Palatino,serif;font-style:italic;font-size:13px}
+.feel-journey[data-style="Minimal"]{background:linear-gradient(145deg,#17211f,#101614 70%,#202925);border-color:rgba(225,237,228,.2);box-shadow:none}
+.feel-journey[data-style="Minimal"] .galaxy-sky::before{opacity:.25;animation:none}
+.feel-journey[data-style="Minimal"] .feel-title{font-family:Arial,Helvetica,sans-serif;font-size:25px;letter-spacing:-.03em}
+.feel-journey[data-style="Minimal"] .feel-copy{font-family:Arial,Helvetica,sans-serif;font-size:11px;letter-spacing:.015em}
+.feel-journey[data-style="Playful"] .feel-title{font-family:"Trebuchet MS",Arial,sans-serif;font-weight:700}
+.feel-journey[data-style="Playful"] .feel-copy{font-family:"Trebuchet MS",Arial,sans-serif}
+.feel-journey[data-style="Poetic"] .feel-title{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.feel-journey[data-style="Poetic"] .feel-copy{font-family:"Palatino Linotype",Palatino,Georgia,serif;font-style:italic}
+.feel-journey[data-style="Gratitude"]{background:linear-gradient(145deg,#18271e,#101b16 70%,#243629);border-color:rgba(219,237,205,.24)}
+.feel-journey[data-style="Gratitude"] .feel-title{font-family:"Palatino Linotype",Palatino,Georgia,serif;color:#eff6e6}
+.feel-journey[data-style="Formal"]{background:linear-gradient(145deg,#182332,#101924 70%,#263548);border:3px double rgba(226,236,246,.48);border-radius:0;box-shadow:none}
+.feel-journey[data-style="Formal"] .feel-title{font-family:Cambria,"Times New Roman",serif;font-size:29px;font-weight:500;letter-spacing:.01em}
+.feel-journey[data-style="Formal"] .feel-copy{font-family:Cambria,"Times New Roman",serif;font-size:13px}
+@media(max-width:560px){.letter-paper[data-style="Romantic"] #previewText,.letter-paper[data-style="Romantic"] #recipientText{font-size:13px}.letter-paper[data-style="Formal"] #previewText,.letter-paper[data-style="Formal"] #recipientText{font-size:13px}.finale-art{width:min(72%,175px);height:min(72%,175px)}}
+@media(prefers-reduced-motion:reduce){.finale-art{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -490,7 +559,9 @@ a{color:inherit}
       <h3>Your own words</h3>
       <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>Just because</option><option>Birthday</option><option>Friendship</option><option>Appreciation</option><option>Congratulations</option><option>A personal surprise</option></select></div>
       <div class="field"><label for="to">To</label><input id="to" maxlength="60" placeholder="Their name"></div>
-      <div class="field"><label for="message">Your message</label><textarea id="message" maxlength="1800" placeholder="Write from the heart..."></textarea><small>Up to 1,800 characters. Every word comes from you. <span id="messageCount">0</span> / 1,800</small></div>
+      <div class="field"><label for="openingLine">Opening line</label><input id="openingLine" maxlength="100" placeholder="A greeting suited to your selected style"><small>Suggested for your chosen style; edit it freely.</small></div>
+      <div class="field"><label for="message">Your message</label><textarea id="message" maxlength="1800" placeholder="Write in your own words..."></textarea><small>Up to 1,800 characters. Your message is displayed as you write it. <span id="messageCount">0</span> / 1,800</small></div>
+      <div class="field"><label for="closingLine">Closing line</label><input id="closingLine" maxlength="100" placeholder="A sign-off suited to your selected style"><small>Suggested for your chosen style; edit it freely.</small></div>
       <div class="field"><label for="from">From</label><input id="from" maxlength="60" placeholder="Your name (optional)"></div>
 
       <button class="button" id="previewBtn" style="width:100%">Preview my letter</button>
@@ -506,7 +577,7 @@ a{color:inherit}
         <div class="letter-paper" id="previewPaper">
           <div class="letter-mark" id="previewMark" aria-hidden="true">✦</div>
           <div class="letter-meta" id="previewMeta">A PERSONAL LETTER</div>
-          <h4 id="previewTitle">Dear someone,</h4>
+          <h4 id="previewTitle">A letter for you,</h4>
           <div class="letter-rule"></div>
           <p id="previewText"></p>
           <p class="signature" id="previewSign"></p>
@@ -514,8 +585,16 @@ a{color:inherit}
           <button class="tap-feel-button" id="previewTapFeel" type="button">✧ Tap to feel ✧</button>
         </div>
         <div class="feel-journey" id="previewFeelJourney">
-          <div class="galaxy-sky" id="previewGalaxy"><div class="galaxy-orbit"></div><div class="feel-orb" id="previewFeelOrb"></div></div>
-          <div class="feel-kicker">A feeling beyond words</div><h3 class="feel-title" id="previewFeelTitle">You are someone's little universe.</h3><p class="feel-copy" id="previewFeelCopy">Some words stay with us long after a letter is closed.</p>
+          <div class="galaxy-sky" id="previewGalaxy">
+            <div class="galaxy-orbit"></div><div class="feel-orb" id="previewFeelOrb"></div>
+            <svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
+            <svg class="finale-art" data-for="Friendship" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 103c24-47 94-47 118 0"/><path d="M35 108c25 28 85 28 110 0"/><circle cx="57" cy="80" r="17"/><circle cx="123" cy="80" r="17"/><path d="M74 80h32M90 64v32"/><path d="M57 76c-8-10-22 1 0 17 22-16 8-27 0-17zM123 76c-8-10-22 1 0 17 22-16 8-27 0-17z"/></g></svg>
+            <svg class="finale-art" data-for="Appreciation" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M90 157c-6-37-1-61 0-91"/><path d="M90 130c-33-27-51-13-53 10 20 10 39 5 53-10zM91 145c30-31 50-19 54 2-19 14-39 11-54-2z"/><path d="M90 66C63 59 54 33 83 18c21 13 23 31 7 48zM90 66C56 70 37 48 52 27c24 2 37 18 38 39zM90 66c33 4 52-18 37-39-24 2-37 18-38 39zM90 66c-12-23-4-45 0-48 13 8 18 29 0 48z"/><path d="M90 64l-8-14m8 14 9-14"/></g></svg>
+            <svg class="finale-art" data-for="Congratulations" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M49 143C20 106 25 61 55 38M131 143c29-37 24-82-6-105"/><path d="M48 124l-17-4 8-15m17-4-18-8 12-13m7-8-4-18 17 6m61 68 17-4-8-15m-17-4 18-8-12-13m-7-8 4-18-17 6"/><path d="M90 35l10 31 33 1-26 19 9 32-26-19-26 19 9-32-26-19 33-1z"/><path d="M90 133v20M79 153h22"/></g></svg>
+            <svg class="finale-art" data-for="Just because" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 123c34-4 47-18 65-48 15-25 31-36 65-37"/><path d="M111 24l44 14-28 34"/><path d="M49 51l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM125 114l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="82" cy="112" r="3"/><circle cx="101" cy="91" r="2"/></g></svg>
+            <svg class="finale-art" data-for="A personal surprise" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 80h96v71H42zM34 63h112v22H34zM90 63v88"/><path d="M90 63C53 64 46 35 65 31c18-4 25 18 25 32zM90 63c37 1 44-28 25-32-18-4-25 18-25 32z"/><path d="M31 31l5 10 10 5-10 5-5 10-5-10-10-5 10-5zM145 24l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg>
+          </div>
+          <div class="feel-kicker" id="previewFeelKicker">A final moment for you</div><h3 class="feel-title" id="previewFeelTitle">You are someone's little universe.</h3><p class="feel-copy" id="previewFeelCopy">Some words stay with us long after a letter is closed.</p>
           <button class="feel-back" id="previewBackToLetter" type="button">Return to the letter</button>
         </div>
         <div class="preview-hint" id="previewHint">Preview your letter, then tap to open.</div>
@@ -527,7 +606,6 @@ a{color:inherit}
           <div class="link-row"><input id="shareUrl" readonly aria-label="Shareable letter link"><button class="button" id="copyLink">Copy</button></div>
           <div class="preview-tools"><button class="button light" id="testShareLink" type="button">Test recipient view</button></div>
           <p class="safety-note">Anyone with this link can read the letter. This prototype stores the letter in the link itself; it is not encrypted, private, or revocable. Avoid sensitive information.</p>
-          <p class="safety-note photo-share-note" hidden>The optional photo is only in the sender's local preview. It is not sent to the recipient in this version.</p>
         </div>
         <div id="publishFirst" hidden>
           <label>Public sharing is not active in this preview</label>
@@ -544,7 +622,7 @@ a{color:inherit}
 <section class="recipient-view" id="recipientView">
   <div class="recipient-content" id="recipientContent">
     <div class="eyebrow" id="recipientEyebrow">A little something for you</div>
-    <h1 id="recipientHeading">Someone made this for you.</h1>
+    <h1 id="recipientHeading">A letter for you.</h1>
     <p id="recipientSubheading">Take a moment. This letter was made just for you.</p>
     <div class="envelope recipient-envelope" id="recipientEnvelope" role="button" tabindex="0" aria-label="Open your letter">
       <div class="env-back"></div><div class="env-flap"></div><div class="env-front"></div><div class="env-seal"><span class="seal-letter">E</span><svg class="seal-fracture" viewBox="0 0 40 40" aria-hidden="true"><path d="M19 1 L16 10 L22 15 L16 21 L21 27 L17 39 M16 10 L8 13 M22 15 L32 11 M16 21 L7 27 M21 27 L31 31"/></svg></div>
@@ -561,8 +639,16 @@ a{color:inherit}
       <button class="tap-feel-button" id="recipientTapFeel" type="button">✧ Tap to feel ✧</button>
     </div>
     <div class="feel-journey" id="recipientFeelJourney">
-      <div class="galaxy-sky" id="recipientGalaxy"><div class="galaxy-orbit"></div><div class="feel-orb" id="recipientFeelOrb"></div></div>
-      <div class="feel-kicker">A feeling beyond words</div><h3 class="feel-title" id="recipientFeelTitle">You are someone's little universe.</h3><p class="feel-copy" id="recipientFeelCopy">Some words stay with us long after a letter is closed.</p>
+      <div class="galaxy-sky" id="recipientGalaxy">
+            <div class="galaxy-orbit"></div><div class="feel-orb" id="recipientFeelOrb"></div>
+            <svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
+            <svg class="finale-art" data-for="Friendship" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 103c24-47 94-47 118 0"/><path d="M35 108c25 28 85 28 110 0"/><circle cx="57" cy="80" r="17"/><circle cx="123" cy="80" r="17"/><path d="M74 80h32M90 64v32"/><path d="M57 76c-8-10-22 1 0 17 22-16 8-27 0-17zM123 76c-8-10-22 1 0 17 22-16 8-27 0-17z"/></g></svg>
+            <svg class="finale-art" data-for="Appreciation" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M90 157c-6-37-1-61 0-91"/><path d="M90 130c-33-27-51-13-53 10 20 10 39 5 53-10zM91 145c30-31 50-19 54 2-19 14-39 11-54-2z"/><path d="M90 66C63 59 54 33 83 18c21 13 23 31 7 48zM90 66C56 70 37 48 52 27c24 2 37 18 38 39zM90 66c33 4 52-18 37-39-24 2-37 18-38 39zM90 66c-12-23-4-45 0-48 13 8 18 29 0 48z"/><path d="M90 64l-8-14m8 14 9-14"/></g></svg>
+            <svg class="finale-art" data-for="Congratulations" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M49 143C20 106 25 61 55 38M131 143c29-37 24-82-6-105"/><path d="M48 124l-17-4 8-15m17-4-18-8 12-13m7-8-4-18 17 6m61 68 17-4-8-15m-17-4 18-8-12-13m-7-8 4-18-17 6"/><path d="M90 35l10 31 33 1-26 19 9 32-26-19-26 19 9-32-26-19 33-1z"/><path d="M90 133v20M79 153h22"/></g></svg>
+            <svg class="finale-art" data-for="Just because" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M25 123c34-4 47-18 65-48 15-25 31-36 65-37"/><path d="M111 24l44 14-28 34"/><path d="M49 51l4 12 12 4-12 4-4 12-4-12-12-4 12-4zM125 114l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><circle cx="82" cy="112" r="3"/><circle cx="101" cy="91" r="2"/></g></svg>
+            <svg class="finale-art" data-for="A personal surprise" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M42 80h96v71H42zM34 63h112v22H34zM90 63v88"/><path d="M90 63C53 64 46 35 65 31c18-4 25 18 25 32zM90 63c37 1 44-28 25-32-18-4-25 18-25 32z"/><path d="M31 31l5 10 10 5-10 5-5 10-5-10-10-5 10-5zM145 24l4 9 9 4-9 4-4 9-4-9-9-4 9-4z"/></g></svg>
+          </div>
+      <div class="feel-kicker" id="recipientFeelKicker">A final moment for you</div><h3 class="feel-title" id="recipientFeelTitle">You are someone's little universe.</h3><p class="feel-copy" id="recipientFeelCopy">Some words stay with us long after a letter is closed.</p>
       <button class="feel-back" id="recipientBackToLetter" type="button">Return to the letter</button>
     </div>
     <button class="back-link" id="recipientHome">Create a letter of your own</button>
@@ -577,7 +663,7 @@ a{color:inherit}
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="config.js"></script>
+<script>window.ENVELOPE_CONFIG={creatorName:"ziyokhiddinov",creatorRole:"Founder & Creator",showCreatorCredit:true};</script>
 <script>
 (() => {
   "use strict";
@@ -640,6 +726,8 @@ a{color:inherit}
   document.querySelectorAll(".style-card").forEach(btn=>btn.addEventListener("click",()=>{
     selectedStyle=btn.dataset.style;
     document.querySelectorAll(".style-card").forEach(card=>card.classList.toggle("selected",card===btn));
+    // Selecting a new style refreshes its suggested salutation and sign-off; both remain editable.
+    openingWasEdited=false; closingWasEdited=false; refreshStyleFraming(true);
     toast(selectedStyle+" style selected.");
   }));
   // Character count helps the sender keep shared links compact and easy to deliver.
@@ -651,12 +739,24 @@ a{color:inherit}
   updateMessageCount();
 
   function readLetter() {
-    return {v:2,occasion:$("occasion").value,style:selectedStyle,to:$("to").value.trim(),message:$("message").value.trim(),from:$("from").value.trim()};
+    const defaults=styleDefaults(selectedStyle,$("to").value.trim());
+    return {v:3,occasion:$("occasion").value,style:selectedStyle,to:$("to").value.trim(),opening:$("openingLine").value.trim()||defaults.opening,message:$("message").value.trim(),closing:$("closingLine").value.trim()||defaults.closing,from:$("from").value.trim()};
   }
   function isValidLetter(data) {
     return data && typeof data.to==="string" && data.to.trim().length>0 &&
       typeof data.message==="string" && data.message.trim().length>0 &&
-      data.message.length<=1800 && data.to.length<=60 && (data.from||"").length<=60;
+      data.message.length<=1800 && data.to.length<=60 && (data.from||"").length<=60 &&
+      (data.opening===undefined || (typeof data.opening==="string" && data.opening.length<=100)) &&
+      (data.closing===undefined || (typeof data.closing==="string" && data.closing.length<=100));
+  }
+  function getLetterFraming(data) {
+    const defaults=styleDefaults(data.style||"Heartfelt",data.to||"there");
+    return {opening:(typeof data.opening==="string"&&data.opening.trim())?data.opening.trim():defaults.opening,
+            closing:(typeof data.closing==="string"&&data.closing.trim())?data.closing.trim():defaults.closing};
+  }
+  function buildSignature(data) {
+    const framing=getLetterFraming(data);
+    return [framing.closing,(data.from||"").trim()].filter(Boolean).join("\n");
   }
   function setText(id,value){$(id).textContent=value;}
   const occasionPresentation = {
@@ -664,15 +764,34 @@ a{color:inherit}
     "Friendship": {mark:"♡",seal:"♡",meta:"A NOTE FOR YOUR PERSON",caption:"A note for someone who matters",eyebrow:"A note for your person",subheading:"A small reminder of your friendship",footer:"ALWAYS BETTER WITH FRIENDS",particles:["♡","♥","✧","♡","·"],count:13},
     "Appreciation": {mark:"❀",seal:"❀",meta:"A NOTE OF APPRECIATION",caption:"A little gratitude, thoughtfully wrapped",eyebrow:"A note of appreciation",subheading:"A few words to say thank you",footer:"WITH GRATITUDE · ALWAYS",particles:["❀","✿","·","❀","✧"],count:14},
     "Congratulations": {mark:"★",seal:"★",meta:"A CELEBRATION LETTER",caption:"A moment worth celebrating",eyebrow:"Something worth celebrating",subheading:"A note for a moment you earned",footer:"CELEBRATE THIS MOMENT",particles:["★","✦","✧","•","✹"],count:19},
-    "Just because": {mark:"❧",seal:"❧",meta:"A NOTE, JUST BECAUSE",caption:"No occasion. Just a thought of you.",eyebrow:"Just because",subheading:"No occasion needed for a kind note",footer:"A LITTLE NOTE · JUST BECAUSE",particles:["❧","♡","✧","❀","·"],count:12},
+    "Just because": {mark:"❧",seal:"❧",meta:"A NOTE, JUST BECAUSE",caption:"No occasion. Just a thought of you.",eyebrow:"Just because",subheading:"A small note, sent simply because",footer:"A LITTLE NOTE · JUST BECAUSE",particles:["❧","♡","✧","❀","·"],count:12},
     "A personal surprise": {mark:"◇",seal:"✧",meta:"A LITTLE SURPRISE",caption:"A little something, wrapped in mystery",eyebrow:"A little surprise",subheading:"Something unexpected, made for you",footer:"OPENED WITH A SMILE",particles:["◇","✧","✦","⋆","•"],count:17}
   };
   const stylePresentation = {
-    Heartfelt:{footer:"WRITTEN FROM THE HEART"}, Romantic:{footer:"SEALED WITH AFFECTION"},
-    Minimal:{footer:"A FEW WORDS · JUST FOR YOU"}, Playful:{footer:"OPEN · SMILE · REPEAT"},
-    Poetic:{footer:"A THOUGHT, SET IN WORDS"}, Gratitude:{footer:"WITH THANKS · ALWAYS"},
-    Formal:{footer:"WITH SINCERE REGARDS"}
+    Heartfelt: {greeting:name=>`Dear ${name},`,closing:"With warmth,",meta:"HEARTFELT",footer:"SENT WITH WARMTH",recipientHeading:"A thoughtful letter has arrived."},
+    Romantic: {greeting:name=>`My dear ${name},`,closing:"With affection,",meta:"ROMANTIC",footer:"SEALED WITH AFFECTION",recipientHeading:"A letter, sealed with affection."},
+    Minimal: {greeting:name=>`${name},`,closing:"Best,",meta:"MINIMAL",footer:"JUST THE ESSENTIALS",recipientHeading:"A letter for you."},
+    Playful: {greeting:name=>`Hey, ${name}!`,closing:"With a smile,",meta:"PLAYFUL",footer:"OPEN · READ · SMILE",recipientHeading:"You've got a little letter!"},
+    Poetic: {greeting:name=>`For ${name},`,closing:"Until the next bright moment,",meta:"POETIC",footer:"WITH A LITTLE WONDER",recipientHeading:"A few words found their way to you."},
+    Gratitude: {greeting:name=>`Dear ${name},`,closing:"With gratitude,",meta:"GRATITUDE",footer:"WITH DEEP APPRECIATION",recipientHeading:"A note of appreciation is here."},
+    Formal: {greeting:name=>`Dear ${name},`,closing:"Yours sincerely,",meta:"FORMAL",footer:"YOURS SINCERELY",recipientHeading:"A personal letter awaits."}
   };
+  function styleDefaults(style,name) {
+    const item=stylePresentation[style]||stylePresentation.Heartfelt;
+    const recipientName=(name||"there").trim()||"there";
+    return {opening:item.greeting(recipientName),closing:item.closing};
+  }
+  let openingWasEdited=false;
+  let closingWasEdited=false;
+  function refreshStyleFraming(force=false) {
+    const defaults=styleDefaults(selectedStyle,$("to").value.trim());
+    if(force||!openingWasEdited) $("openingLine").value=defaults.opening;
+    if(force||!closingWasEdited) $("closingLine").value=defaults.closing;
+  }
+  $("openingLine").addEventListener("input",()=>{openingWasEdited=true;});
+  $("closingLine").addEventListener("input",()=>{closingWasEdited=true;});
+  $("to").addEventListener("input",()=>refreshStyleFraming(false));
+  refreshStyleFraming(true);
   function applyLetterPresentation(data,root,paper,envelope,ids,parent) {
     const occasion=data.occasion||"Just because";
     const style=data.style||"Heartfelt";
@@ -681,11 +800,12 @@ a{color:inherit}
     [root,paper].filter(Boolean).forEach(node=>{node.dataset.occasion=occasion;node.dataset.style=style;});
     if(parent)parent.dataset.occasion=occasion;
     if(ids.mark)setText(ids.mark,theme.mark);
-    if(ids.meta)setText(ids.meta,theme.meta+" · "+style.toUpperCase());
+    if(ids.meta)setText(ids.meta,theme.meta+" · "+styleTheme.meta);
     if(ids.footer)setText(ids.footer,styleTheme.footer);
     if(ids.caption)setText(ids.caption,theme.caption);
     if(ids.eyebrow)setText(ids.eyebrow,theme.eyebrow);
     if(ids.subheading)setText(ids.subheading,theme.subheading);
+    if(ids.heading)setText(ids.heading,styleTheme.recipientHeading);
     const seal=envelope&&envelope.querySelector(".seal-letter");
     if(seal)seal.textContent=theme.seal;
   }
@@ -746,9 +866,9 @@ a{color:inherit}
     const data=readLetter();
     if(!isValidLetter(data)){toast("Please add the recipient's name and your message.");return;}
     currentLetter={...data};
-    setText("previewTitle","Dear "+data.to+",");
+    setText("previewTitle",getLetterFraming(data).opening);
     setText("previewText",data.message);
-    setText("previewSign",data.from?"With care, "+data.from:"");
+    setText("previewSign",buildSignature(data));
     applyLetterPresentation(data,$("previewStage"),$("previewPaper"),$("previewEnvelope"),{
       mark:"previewMark",meta:"previewMeta",footer:"previewFooter",caption:"previewCaption"
     });
@@ -820,7 +940,7 @@ a{color:inherit}
       toast("This preview has no public address yet. Publish first to create a real share link.");
       return;
     }
-    const shareData={v:data.v,occasion:data.occasion,style:data.style,to:data.to,message:data.message,from:data.from};
+    const shareData={v:3,occasion:data.occasion,style:data.style,to:data.to,opening:getLetterFraming(data).opening,message:data.message,closing:getLetterFraming(data).closing,from:data.from};
     const link=makePublicLink(shareData);
     $("shareUrl").value=link;
     showLinkPanel(true);
@@ -848,37 +968,94 @@ a{color:inherit}
   });
 
 
+  // Every finale line is intentionally tied to both the selected occasion and writing style.
+  // It never claims what the sender thinks or feels; it is a short, occasion-appropriate closing moment.
   const finaleCopy = {
-    "Birthday": ["Another year, another constellation.","May the next chapter bring you bright moments, kind people and reasons to celebrate."],
-    "Friendship": ["Some people make the universe feel closer.","This is a little reminder that your friendship is a bright part of someone's world."],
-    "Appreciation": ["Your kindness leaves its own light.","The things you do matter, even when no one says it out loud. This note is one small thank-you."],
-    "Congratulations": ["You made your own little star shine.","Take a moment to be proud of how far you've come. This achievement is worth celebrating."],
-    "Just because": ["You crossed someone's mind, in the loveliest way.","No occasion needed. Sometimes being remembered is the whole gift."],
-    "A personal surprise": ["A small surprise in an endless universe.","Some moments are better when they arrive unexpectedly. Keep this one close."]
+    Heartfelt: {
+      "Birthday": ["A little celebration, just for you.","May the year ahead bring warmth, good company and moments worth keeping."],
+      "Friendship": ["A note for a friendship worth keeping.","Some connections deserve to be celebrated often. This one is worth a little pause."],
+      "Appreciation": ["A thank-you, from the heart.","Your effort and kindness deserve to be noticed."],
+      "Congratulations": ["This moment deserves to be celebrated.","Take a moment to recognise what you have achieved."],
+      "Just because": ["A thoughtful pause in an ordinary day.","No special date is needed to send a little kindness."],
+      "A personal surprise": ["A small surprise, sent with warmth.","May this unexpected moment bring a little brightness to your day."]
+    },
+    Romantic: {
+      "Birthday": ["A birthday wish wrapped in affection.","May your day feel gentle, bright and full of lovely moments."],
+      "Friendship": ["A tender note, chosen with care.","Some connections deserve words delivered with a little extra tenderness."],
+      "Appreciation": ["A little tenderness, and a heartfelt thank-you.","Some thoughtful gestures stay with us long after the moment has passed."],
+      "Congratulations": ["A beautiful moment to hold close.","May this milestone become one of the memories you return to fondly."],
+      "Just because": ["A quiet note, simply because.","Some feelings deserve a moment of their own."],
+      "A personal surprise": ["A secret little note, with affection.","Let this small surprise carry a little tenderness with it."]
+    },
+    Minimal: {
+      "Birthday": ["A birthday note for you.","Wishing you a good year ahead."],
+      "Friendship": ["For you, and this friendship.","Glad to have you in my corner."],
+      "Appreciation": ["Thank you.","Your kindness is appreciated."],
+      "Congratulations": ["Well done.","Your achievement deserves recognition."],
+      "Just because": ["Just a note.","No occasion. No long explanation. Just hello."],
+      "A personal surprise": ["A small surprise.","Nothing more to add. Enjoy this moment."]
+    },
+    Playful: {
+      "Birthday": ["Cue the confetti!", "One more trip around the sun. May it come with plenty of reasons to celebrate."],
+      "Friendship": ["Friendship deserves a little fanfare.","Here's to shared laughs and more stories worth retelling."],
+      "Appreciation": ["A thank-you with extra sparkle.","No grand speech. Just a very sincere thanks."],
+      "Congratulations": ["Cue the confetti. You did it!", "Take the victory lap. This moment is yours."],
+      "Just because": ["A surprise note has entered the chat.","No calendar reminder needed. This note is simply for you."],
+      "A personal surprise": ["Surprise! This little moment is yours.","No guessing required. Just enjoy the unexpected."]
+    },
+    Poetic: {
+      "Birthday": ["Another orbit around the sun.","May the next chapter open beneath a generous sky."],
+      "Friendship": ["Some paths are brighter when shared.","May the thread of this friendship keep finding its way through every season."],
+      "Appreciation": ["Your kindness leaves a quiet light.","What you give leaves a gentle brightness behind."],
+      "Congratulations": ["A new star finds its place.","May this milestone open a path towards new horizons."],
+      "Just because": ["A thought found its way to you.","Even an ordinary day can hold a meaningful moment."],
+      "A personal surprise": ["An unexpected glimmer.","May this moment arrive like a small light in an unexpected place."]
+    },
+    Gratitude: {
+      "Birthday": ["Celebrating you, with gratitude.","Today is a lovely moment to recognise the value you bring to the people around you."],
+      "Friendship": ["Grateful for this friendship.","Thank you for the moments, conversations and kindness that make friendship meaningful."],
+      "Appreciation": ["With thanks for what you've shared.","Thank you for what you have done, offered or made possible."],
+      "Congratulations": ["Grateful to celebrate this milestone.","It is a pleasure to recognise this achievement and the effort behind it."],
+      "Just because": ["A small note of appreciation.","Sometimes it is worth pausing to acknowledge the people we value."],
+      "A personal surprise": ["A surprise, carrying a quiet thank-you.","This small gesture comes with genuine appreciation."]
+    },
+    Formal: {
+      "Birthday": ["Warm birthday wishes.","Wishing you a fulfilling year ahead and continued success in the months to come."],
+      "Friendship": ["With appreciation and warm regards.","Please accept this note as a sincere expression of friendship and regard."],
+      "Appreciation": ["With sincere appreciation.","Your contribution is valued and gratefully acknowledged."],
+      "Congratulations": ["Congratulations on this achievement.","Please accept my sincere congratulations on this milestone."],
+      "Just because": ["A brief note of regards.","A courteous greeting, with no special occasion required."],
+      "A personal surprise": ["A thoughtful note for you.","Please accept this small gesture as a sincere and considerate greeting."]
+    }
   };
-  function buildGalaxy(galaxy) {
+  function buildGalaxy(galaxy,data={}) {
     galaxy.querySelectorAll(".galaxy-star").forEach(star=>star.remove());
-    for(let i=0;i<52;i++){
+    const density={Heartfelt:42,Romantic:48,Minimal:14,Playful:70,Poetic:58,Gratitude:32,Formal:20};
+    const count=density[data.style||"Heartfelt"]||42;
+    for(let i=0;i<count;i++){
       const star=document.createElement("span");star.className="galaxy-star";
-      star.style.setProperty("--x",`${2+Math.random()*96}%`);
-      star.style.setProperty("--y",`${3+Math.random()*94}%`);
-      star.style.setProperty("--s",`${1+Math.random()*2.1}px`);
-      star.style.setProperty("--o",`${.35+Math.random()*.65}`);
-      star.style.setProperty("--d",`${1.6+Math.random()*3.5}s`);
+      // A repeatable star field keeps the preview and recipient experience visually consistent.
+      star.style.setProperty("--x",`${2+((i*37+11)%95)}%`);
+      star.style.setProperty("--y",`${3+((i*61+17)%93)}%`);
+      star.style.setProperty("--s",`${1+(i%4)*.45}px`);
+      star.style.setProperty("--o",`${.38+(i%5)*.12}`);
+      star.style.setProperty("--d",`${1.8+(i%6)*.43}s`);
       galaxy.appendChild(star);
     }
   }
   function openFeelJourney(prefix,data) {
     const journey=$(prefix+"FeelJourney"), paper=$(prefix+"Paper"), envelope=$(prefix+"Envelope"), stage=prefix==="preview"?$("previewStage"):$("recipientContent");
-    const copy=finaleCopy[data.occasion]||finaleCopy["Just because"];
-    journey.dataset.occasion=data.occasion||"Just because";
-    journey.dataset.style=data.style||"Heartfelt";
-    setText(prefix+"FeelTitle",data.to?copy[0].replace("someone",data.to):copy[0]);
+    const occasion=data.occasion||"Just because";
+    const style=data.style||"Heartfelt";
+    const copy=(finaleCopy[style]&&finaleCopy[style][occasion])||finaleCopy.Heartfelt["Just because"];
+    journey.dataset.occasion=occasion;
+    journey.dataset.style=style;
+    setText(prefix+"FeelKicker",data.to?"A FINAL MOMENT FOR "+data.to.toLocaleUpperCase():"A FINAL MOMENT FOR YOU");
+    setText(prefix+"FeelTitle",copy[0]);
     setText(prefix+"FeelCopy",copy[1]);
     const orb=$(prefix+"FeelOrb");
-    // Photo uploads are deferred until ENVELOPE has private, persistent image storage.
     orb.style.display="block";
-    buildGalaxy($(prefix+"Galaxy"));
+    buildGalaxy($(prefix+"Galaxy"),data);
     envelope.style.display="none";paper.style.display="none";
     $(prefix+"TapFeel").classList.remove("visible");
     journey.style.display="flex";journey.classList.add("active");
@@ -899,13 +1076,14 @@ a{color:inherit}
     window.recipientLetter=data;
     [home,editor,recipient,notFound].forEach(node=>{node.style.display="none";node.classList.remove("active");});
     recipient.style.display="flex";recipient.classList.add("active");
-    setText("recipientHeading",data.to+", someone made this for you.");
-    setText("recipientTitle","Dear "+data.to+",");
+    setText("recipientHeading",(stylePresentation[data.style]||stylePresentation.Heartfelt).recipientHeading);
+    setText("recipientTitle",getLetterFraming(data).opening);
     setText("recipientText",data.message);
-    setText("recipientSign",data.from?"With care, "+data.from:"");
+    setText("recipientSign",buildSignature(data));
     applyLetterPresentation(data,$("recipientContent"),$("recipientPaper"),$("recipientEnvelope"),{
-      mark:"recipientMark",meta:"recipientMeta",footer:"recipientFooter",eyebrow:"recipientEyebrow",subheading:"recipientSubheading"
+      mark:"recipientMark",meta:"recipientMeta",footer:"recipientFooter",eyebrow:"recipientEyebrow",subheading:"recipientSubheading",heading:"recipientHeading"
     },recipient);
+    setText("recipientEyebrow","A LETTER FOR "+data.to.toLocaleUpperCase());
     $("recipientEnvelope").classList.remove("cracking","seal-split","open");
     $("recipientTapFeel").classList.remove("visible");
     $("recipientFeelJourney").classList.remove("active");

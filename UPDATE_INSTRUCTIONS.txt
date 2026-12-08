@@ -1,0 +1,19 @@
+ENVELOPE v0.8 — UPDATE THE EXISTING GITHUB REPOSITORY
+
+This update package contains ONE file: index.html.
+It is self-contained and already includes the creator credit for ziyokhiddinov.
+Your existing config.js is not needed for this version and can remain in the repository without affecting the site.
+
+SAFE UPDATE STEPS
+1. Open your existing repository: behruzziyohiddinov702/envelope-website.
+2. Open the Code tab and click the existing index.html file.
+3. Use the file's Delete (trash can) action, then commit the deletion to main.
+4. Return to the repository root. Choose Add file > Upload files.
+5. Extract this ZIP and upload the NEW index.html only (not the ZIP).
+6. Commit to main with message: Update ENVELOPE to v0.8.
+7. Wait for the GitHub Pages workflow to complete successfully.
+8. Open the live site and hard-refresh with Ctrl+F5.
+
+NOTE
+There may be a brief period between deleting and re-uploading index.html when the site shows a 404. Upload the new index.html immediately after the deletion is committed.
+Do not create a new repository. Keep using the existing repository and its Pages settings.
