@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f8f4ef">
 <meta name="description" content="Create a thoughtful digital letter with ENVELOPE. Let your feelings unfold.">
-<title>ENVELOPE — Let your feelings unfold · MVP 0.8</title>
+<title>ENVELOPE — Let your feelings unfold</title>
 <!-- ENVELOPE MVP v0.8: style-specific letter framing, typography and recipient finale -->
 <style>
 :root{
@@ -447,11 +447,63 @@ a{color:inherit}
 @media(max-width:560px){.letter-paper[data-style="Romantic"] #previewText,.letter-paper[data-style="Romantic"] #recipientText{font-size:13px}.letter-paper[data-style="Formal"] #previewText,.letter-paper[data-style="Formal"] #recipientText{font-size:13px}.finale-art{width:min(72%,175px);height:min(72%,175px)}}
 @media(prefers-reduced-motion:reduce){.finale-art{animation:none!important}}
 
+
+#homeView{background:linear-gradient(180deg,#ffedd5,#fdf5e9 55%,var(--ivory))}
+#homeView .button{background:#a03545}#homeView h1 em{color:#b0503f}
+.ny-card{grid-column:1/-1;background:linear-gradient(115deg,#ffe4b8,#ffc9a6 55%,#f5b1a8);border-color:#e9a96a;color:#7a1f2d}
+.lights{display:flex;justify-content:space-between;padding:0 12px;border-top:1px solid #b98d5a66}
+.lights i{width:9px;height:13px;border-radius:50%;margin-top:3px;background:#f2a93b;box-shadow:0 0 12px 4px #f2a93b77;animation:glow 1.6s ease-in-out infinite alternate}
+.lights i:nth-child(3n){background:#d9535f;box-shadow:0 0 12px 4px #d9535f66;animation-delay:.5s}.lights i:nth-child(3n+1){animation-delay:1s}
+@keyframes glow{to{opacity:.35}}
+.flake{position:absolute;top:-20px;color:#d99a35;opacity:.55;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(720px) rotate(360deg);opacity:0}}
+.countdown{display:flex;gap:8px;margin-top:24px}.countdown span{min-width:60px;padding:9px 6px;text-align:center;background:#fffaf0;border:1px solid #ecd39a;font-size:10px;color:#8e5b2a}.countdown b{display:block;font:400 27px var(--serif);color:#8e2f3c}
+.envelope-scene{cursor:pointer}.hero-envelope .back{background:#eac79c}.hero-envelope .front{background:#f7dfbc;z-index:2}
+.hero-envelope .flap{background:#fdeed4;z-index:3;transform-origin:top;transition:transform .8s}
+.hero-seal{z-index:4;transition:opacity .3s;background:radial-gradient(circle at 35% 28%,#c25a66,#8e2f3c 72%)}.hero-address{z-index:2}
+.ny-note{position:absolute;inset:20px 22px;z-index:1;padding-top:22px;text-align:center;background:#fffdf7;border:1px solid #ecd39a;font:italic 20px var(--serif);color:#8e2f3c;transition:transform .9s .35s cubic-bezier(.2,.8,.2,1)}
+.opened .flap{transform:rotateX(180deg);z-index:0}.opened .hero-seal{opacity:0}.opened .ny-note{transform:translateY(-68%)}
+.spark{position:absolute;left:50%;top:40%;width:6px;height:6px;border-radius:50%;z-index:9;pointer-events:none;animation:spark 1.3s ease-out forwards}
+@keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
+.preview-stage[data-occasion="New Year"],.recipient-content[data-occasion="New Year"]{--theme-stage:#ffe8cc;--theme-glow:#fff8ec;--theme-envelope:#e9b987;--theme-flap:#fff1da;--theme-front:#f8d9ae;--theme-seal:#9e3342;--theme-accent:#9e3342;--theme-soft:#ffeeda;--theme-paper:#fffbf2;--theme-border:#ecd39a;--theme-particle:#e2a844}
+.preview-stage[data-occasion="New Year"],.recipient-view[data-occasion="New Year"]{background:radial-gradient(circle at 50% 30%,#fff8ec,#ffdcae 55%,#f7c0a8)}
+.envelope:not(.open):not(.cracking) .env-seal{animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 11px rgba(226,160,70,.25)}}
+.letter-mark{display:none}
+.letter-paper.show{animation:unfold 1.2s cubic-bezier(.2,.8,.2,1) both;transform-origin:top;box-shadow:0 0 60px rgba(240,180,90,.4)}
+@keyframes unfold{from{opacity:0;transform:perspective(900px) rotateX(-55deg) translateY(30px)}}
+@keyframes rise-in{from{opacity:0;transform:translateY(12px);filter:blur(6px)}}
+.letter-paper.show h4{animation:rise-in 1s .6s both}.letter-paper.show p{animation:rise-in 1s 1.1s both}.letter-paper.show .signature{animation-delay:1.8s}
+.theme-particle{font-size:0!important;width:7px;height:7px;border-radius:50%;background:#e9b54d;box-shadow:0 0 12px 3px rgba(240,185,80,.7)}
+.feel-journey[data-style]{--a:#ffe6d2;--b:#f3c3a6;--i:#7a2e25;background:radial-gradient(circle at 50% 30%,#fffdf8,var(--a) 50%,var(--b));color:var(--i);border:1px solid #fff;border-radius:6px;box-shadow:0 24px 60px rgba(120,60,30,.18)}
+.feel-journey[data-style="Romantic"]{--a:#fbe0e4;--b:#eab4c0;--i:#7d2442}.feel-journey[data-style="Minimal"]{--a:#fdfaf4;--b:#efe7da;--i:#292725}
+.feel-journey[data-style="Playful"]{--a:#ffefc4;--b:#ffc78d;--i:#8a4310}.feel-journey[data-style="Poetic"]{--a:#f6e3f0;--b:#d5bce0;--i:#4d2f6b}
+.feel-journey[data-style="Gratitude"]{--a:#f7efcd;--b:#ddcd93;--i:#4f5220}.feel-journey[data-style="Formal"]{--a:#f8efe0;--b:#dfcbac;--i:#2f3f56}
+.feel-journey::before{content:"";position:absolute;inset:14px;border:1px solid currentColor;opacity:.22;pointer-events:none}
+.galaxy-orbit,.feel-orb,.finale-art,.galaxy-sky::before,.galaxy-sky::after{display:none!important}
+.feel-journey[data-occasion] .galaxy-sky{position:absolute;inset:0;height:100%;background:none;pointer-events:none}
+.feel-journey .galaxy-star{width:calc(var(--s)*5);height:calc(var(--s)*5);background:radial-gradient(circle,#fff,#eab04e 45%,transparent 70%);box-shadow:none;opacity:.5;animation:mote calc(var(--d)*2.5) ease-in-out infinite alternate}
+@keyframes mote{to{transform:translateY(-36px);opacity:.1}}
+.feel-journey[data-style] :is(.feel-kicker,.feel-title,.feel-copy,.feel-back){position:relative;z-index:2;color:var(--i)}
+.feel-journey[data-style] .feel-title{font:italic 400 clamp(30px,6vw,46px)/1.2 var(--serif);max-width:400px;margin:14px auto}
+.feel-title .w{display:inline-block;animation:rise-in 1s both}
+.feel-title::after{content:"";display:block;width:90px;height:1px;background:#b88a2e;margin:20px auto 0;animation:draw 1.2s 1.2s both}
+@keyframes draw{from{width:0}}
+.feel-journey[data-style] .feel-copy{font-size:13px;animation:rise-in 1.2s 1.6s both}
+.feel-journey[data-style] .feel-back{border-color:currentColor;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.flake{display:none}.lights i,.galaxy-star,.env-seal{animation:none!important}}
+.brand .founder{font-size:10px;letter-spacing:.04em;margin-top:3px}
+@media(max-width:400px){.brand{font-size:18px}.brand .founder{font-size:8px;letter-spacing:0}}
+.brand{text-align:center}
+#saveKeepsake{display:block;margin:16px auto 0}
+@media(max-width:800px){.countdown{justify-content:center}}
+.feedback-link{display:inline-block;margin-top:8px;padding:11px 18px;border:1px solid #a03545;color:#a03545;font-size:11px;text-decoration:none}
+.feel-feedback{position:relative;z-index:2;margin-top:18px;font-size:12px;color:var(--i);text-underline-offset:4px;animation:rise-in 1s 2.4s both}
 </style>
 </head>
 <body>
 <header class="topbar">
-  <a href="#" class="brand" id="brandHome">ENVELOPE<small>LET YOUR FEELINGS UNFOLD</small></a>
+  <a href="#" class="brand" id="brandHome">ENVELOPE<small>LET YOUR FEELINGS UNFOLD</small><small class="founder">Founder &amp; Creator · Ziyokhiddinov Behruz</small></a>
   <nav class="nav" aria-label="Main navigation">
     <a href="#occasions" id="occasionsLink">Occasions</a>
     <a href="#how" id="howLink">How it works</a>
@@ -463,10 +515,10 @@ a{color:inherit}
 <div id="homeView">
   <section class="hero">
     <div class="hero-copy reveal">
-      <div class="eyebrow">A more thoughtful way to say it</div>
+      <div class="eyebrow">Say it before 2027 begins</div>
       <h1>Some things deserve<br><em>more than a message.</em></h1>
       <p>Create a personal digital letter, choose the feeling behind it, seal it in an envelope, and share a small moment someone can open whenever they’re ready.</p>
-      <button class="button" id="heroCreate">Create your letter <span aria-hidden="true">↗</span></button>
+      <button class="button" id="heroCreate">Write a New Year letter <span aria-hidden="true">↗</span></button>
       <div class="hero-note"><span class="dot"></span> Made for birthdays, friendship, gratitude and everything in between.</div>
     </div>
     <div class="hero-art reveal" aria-label="Illustration of a sealed letter">
@@ -488,6 +540,7 @@ a{color:inherit}
   <section class="section" id="occasions">
     <div class="section-head reveal"><div class="eyebrow">Made for the moments that matter</div><h2>Every reason is a good reason.</h2><p>A birthday, a thank-you, an unexpected note — give your words a little more room to mean something.</p></div>
     <div class="occasion-grid">
+      <button class="occasion reveal ny-card" data-kind="New Year"><span class="occasion-copy"><strong>New Year 2027</strong><span>Start their year with words they can keep.</span><small>SEND A WISH</small></span></button>
       <button class="occasion reveal" data-kind="Birthday" aria-label="Create a birthday letter">
         <span class="occasion-copy"><strong>Birthdays</strong><span>Make their day feel a little more personal.</span><small>MAKE THEM SMILE ↗</small></span>
         <span class="occasion-art birthday-art" aria-hidden="true">
@@ -557,7 +610,7 @@ a{color:inherit}
         <div><strong>Your words. Your meaning.</strong><p>ENVELOPE does not write the message for you. The letter is built from the words and details you choose to share.</p></div>
       </div>
       <h3>Your own words</h3>
-      <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>Just because</option><option>Birthday</option><option>Friendship</option><option>Appreciation</option><option>Congratulations</option><option>A personal surprise</option></select></div>
+      <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option>New Year</option><option>Just because</option><option>Birthday</option><option>Friendship</option><option>Appreciation</option><option>Congratulations</option><option>A personal surprise</option></select></div>
       <div class="field"><label for="to">To</label><input id="to" maxlength="60" placeholder="Their name"></div>
       <div class="field"><label for="openingLine">Opening line</label><input id="openingLine" maxlength="100" placeholder="A greeting suited to your selected style"><small>Suggested for your chosen style; edit it freely.</small></div>
       <div class="field"><label for="message">Your message</label><textarea id="message" maxlength="1800" placeholder="Write in your own words..."></textarea><small>Up to 1,800 characters. Your message is displayed as you write it. <span id="messageCount">0</span> / 1,800</small></div>
@@ -587,7 +640,7 @@ a{color:inherit}
         <div class="feel-journey" id="previewFeelJourney">
           <div class="galaxy-sky" id="previewGalaxy">
             <div class="galaxy-orbit"></div><div class="feel-orb" id="previewFeelOrb"></div>
-            <svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
+            <svg class="finale-art" data-for="New Year" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path transform="rotate(0 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(60 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(120 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(180 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(240 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(300 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/></g></svg><svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
             <svg class="finale-art" data-for="Friendship" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 103c24-47 94-47 118 0"/><path d="M35 108c25 28 85 28 110 0"/><circle cx="57" cy="80" r="17"/><circle cx="123" cy="80" r="17"/><path d="M74 80h32M90 64v32"/><path d="M57 76c-8-10-22 1 0 17 22-16 8-27 0-17zM123 76c-8-10-22 1 0 17 22-16 8-27 0-17z"/></g></svg>
             <svg class="finale-art" data-for="Appreciation" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M90 157c-6-37-1-61 0-91"/><path d="M90 130c-33-27-51-13-53 10 20 10 39 5 53-10zM91 145c30-31 50-19 54 2-19 14-39 11-54-2z"/><path d="M90 66C63 59 54 33 83 18c21 13 23 31 7 48zM90 66C56 70 37 48 52 27c24 2 37 18 38 39zM90 66c33 4 52-18 37-39-24 2-37 18-38 39zM90 66c-12-23-4-45 0-48 13 8 18 29 0 48z"/><path d="M90 64l-8-14m8 14 9-14"/></g></svg>
             <svg class="finale-art" data-for="Congratulations" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M49 143C20 106 25 61 55 38M131 143c29-37 24-82-6-105"/><path d="M48 124l-17-4 8-15m17-4-18-8 12-13m7-8-4-18 17 6m61 68 17-4-8-15m-17-4 18-8-12-13m-7-8 4-18-17 6"/><path d="M90 35l10 31 33 1-26 19 9 32-26-19-26 19 9-32-26-19 33-1z"/><path d="M90 133v20M79 153h22"/></g></svg>
@@ -605,7 +658,7 @@ a{color:inherit}
           <label for="shareUrl">Your shareable letter link</label>
           <div class="link-row"><input id="shareUrl" readonly aria-label="Shareable letter link"><button class="button" id="copyLink">Copy</button></div>
           <div class="preview-tools"><button class="button light" id="testShareLink" type="button">Test recipient view</button></div>
-          <p class="safety-note">Anyone with this link can read the letter. This prototype stores the letter in the link itself; it is not encrypted, private, or revocable. Avoid sensitive information.</p>
+          <p class="safety-note">Anyone with this link can read the letter. The letter travels inside the link, so it is not encrypted and cannot be taken back. Please leave out private details.</p>
         </div>
         <div id="publishFirst" hidden>
           <label>Public sharing is not active in this preview</label>
@@ -613,7 +666,6 @@ a{color:inherit}
           <div class="preview-tools"><button class="button" id="testRecipientPreview" type="button">Preview as recipient</button></div>
         </div>
       </div>
-      <p class="microcopy" style="margin-top:15px">Sharing note: this link is designed to work from the same public ENVELOPE website after deployment. A preview or local file address is not a public link.</p>
     </div>
   </div>
   <div style="text-align:center;margin-top:24px"><button class="back-link" id="homeBtn">← Back to ENVELOPE</button></div>
@@ -636,12 +688,12 @@ a{color:inherit}
       <p id="recipientText"></p>
       <p class="signature" id="recipientSign"></p>
       <div class="letter-footer" id="recipientFooter">WRITTEN WITH CARE</div>
-      <button class="tap-feel-button" id="recipientTapFeel" type="button">✧ Tap to feel ✧</button>
+      <button class="tap-feel-button" id="recipientTapFeel" type="button">✧ Tap to feel ✧</button><button class="back-link" id="saveKeepsake" type="button">Save this letter as a picture</button>
     </div>
     <div class="feel-journey" id="recipientFeelJourney">
       <div class="galaxy-sky" id="recipientGalaxy">
             <div class="galaxy-orbit"></div><div class="feel-orb" id="recipientFeelOrb"></div>
-            <svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
+            <svg class="finale-art" data-for="New Year" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path transform="rotate(0 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(60 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(120 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(180 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(240 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/><path transform="rotate(300 90 90)" d="M90 90V30M90 52L76 38M90 52L104 38"/></g></svg><svg class="finale-art" data-for="Birthday" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="90" cy="90" r="43"/><circle cx="90" cy="90" r="26"/><path d="M90 13v17M90 150v17M13 90h17M150 90h17M36 36l12 12M132 132l12 12M144 36l-12 12M48 132l-12 12"/><path d="M90 57l7 23 23 10-23 7-7 23-7-23-23-7 23-10z"/></g></svg>
             <svg class="finale-art" data-for="Friendship" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M31 103c24-47 94-47 118 0"/><path d="M35 108c25 28 85 28 110 0"/><circle cx="57" cy="80" r="17"/><circle cx="123" cy="80" r="17"/><path d="M74 80h32M90 64v32"/><path d="M57 76c-8-10-22 1 0 17 22-16 8-27 0-17zM123 76c-8-10-22 1 0 17 22-16 8-27 0-17z"/></g></svg>
             <svg class="finale-art" data-for="Appreciation" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M90 157c-6-37-1-61 0-91"/><path d="M90 130c-33-27-51-13-53 10 20 10 39 5 53-10zM91 145c30-31 50-19 54 2-19 14-39 11-54-2z"/><path d="M90 66C63 59 54 33 83 18c21 13 23 31 7 48zM90 66C56 70 37 48 52 27c24 2 37 18 38 39zM90 66c33 4 52-18 37-39-24 2-37 18-38 39zM90 66c-12-23-4-45 0-48 13 8 18 29 0 48z"/><path d="M90 64l-8-14m8 14 9-14"/></g></svg>
             <svg class="finale-art" data-for="Congratulations" viewBox="0 0 180 180" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M49 143C20 106 25 61 55 38M131 143c29-37 24-82-6-105"/><path d="M48 124l-17-4 8-15m17-4-18-8 12-13m7-8-4-18 17 6m61 68 17-4-8-15m-17-4 18-8-12-13m-7-8 4-18-17 6"/><path d="M90 35l10 31 33 1-26 19 9 32-26-19-26 19 9-32-26-19 33-1z"/><path d="M90 133v20M79 153h22"/></g></svg>
@@ -650,6 +702,7 @@ a{color:inherit}
           </div>
       <div class="feel-kicker" id="recipientFeelKicker">A final moment for you</div><h3 class="feel-title" id="recipientFeelTitle">You are someone's little universe.</h3><p class="feel-copy" id="recipientFeelCopy">Some words stay with us long after a letter is closed.</p>
       <button class="feel-back" id="recipientBackToLetter" type="button">Return to the letter</button>
+      <a class="feel-feedback" href="https://forms.gle/PXDkTcwLUsGM55Gx8" target="_blank" rel="noopener noreferrer">Tell us how it felt ↗</a>
     </div>
     <button class="back-link" id="recipientHome">Create a letter of your own</button>
   </div>
@@ -660,10 +713,11 @@ a{color:inherit}
 <footer class="footer">
   <span>ENVELOPE · LET YOUR FEELINGS UNFOLD</span>
   <small id="creatorCredit" class="creator-credit" hidden></small>
+  <p><a class="feedback-link" href="https://forms.gle/PXDkTcwLUsGM55Gx8" target="_blank" rel="noopener noreferrer">Tell us how it felt · anonymous feedback</a></p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.ENVELOPE_CONFIG={creatorName:"ziyokhiddinov",creatorRole:"Founder & Creator",showCreatorCredit:true};</script>
+<script>window.ENVELOPE_CONFIG={creatorName:"Ziyokhiddinov Behruz",creatorRole:"Founder & Creator",showCreatorCredit:true};</script>
 <script>
 (() => {
   "use strict";
@@ -707,7 +761,8 @@ a{color:inherit}
     window.scrollTo({top:0,behavior:"smooth"});
   }
   $("brandHome").addEventListener("click", e => {e.preventDefault();showHome();});
-  ["navCreate","heroCreate"].forEach(id => $(id).addEventListener("click",()=>showEditor()));
+  $("navCreate").addEventListener("click",()=>showEditor());
+  $("heroCreate").addEventListener("click",()=>showEditor("New Year"));
   $("homeBtn").addEventListener("click",showHome);
   $("recipientHome").addEventListener("click",showHome);
   $("notFoundHome").addEventListener("click",showHome);
@@ -760,6 +815,7 @@ a{color:inherit}
   }
   function setText(id,value){$(id).textContent=value;}
   const occasionPresentation = {
+    "New Year": {mark:"❄",seal:"❄",meta:"A NEW YEAR LETTER",caption:"A New Year wish, sealed for you",eyebrow:"A New Year wish",subheading:"A few words to carry into 2027",footer:"HAPPY NEW YEAR 2027",particles:["❄","✦","✧","❅","•"],count:22},
     "Birthday": {mark:"✦",seal:"✦",meta:"A BIRTHDAY LETTER",caption:"A little celebration, sealed for you",eyebrow:"A little celebration",subheading:"A birthday note made just for you",footer:"MAKE A WISH · KEEP THIS NOTE",particles:["✦","✧","•","✹","✦"],count:17},
     "Friendship": {mark:"♡",seal:"♡",meta:"A NOTE FOR YOUR PERSON",caption:"A note for someone who matters",eyebrow:"A note for your person",subheading:"A small reminder of your friendship",footer:"ALWAYS BETTER WITH FRIENDS",particles:["♡","♥","✧","♡","·"],count:13},
     "Appreciation": {mark:"❀",seal:"❀",meta:"A NOTE OF APPRECIATION",caption:"A little gratitude, thoughtfully wrapped",eyebrow:"A note of appreciation",subheading:"A few words to say thank you",footer:"WITH GRATITUDE · ALWAYS",particles:["❀","✿","·","❀","✧"],count:14},
@@ -807,7 +863,7 @@ a{color:inherit}
     if(ids.subheading)setText(ids.subheading,theme.subheading);
     if(ids.heading)setText(ids.heading,styleTheme.recipientHeading);
     const seal=envelope&&envelope.querySelector(".seal-letter");
-    if(seal)seal.textContent=theme.seal;
+    if(seal)seal.textContent=Array.from((data.to||"E").trim())[0].toLocaleUpperCase();
   }
   function releaseThemeParticles(container) {
     if(!container || container.dataset.petalBurst==="done")return;
@@ -1028,6 +1084,15 @@ a{color:inherit}
       "A personal surprise": ["A thoughtful note for you.","Please accept this small gesture as a sincere and considerate greeting."]
     }
   };
+  Object.entries({
+    Heartfelt:["A new year, and a wish for you.","May 2027 bring you warmth, good health and people who make you smile."],
+    Romantic:["A new year, wrapped in affection.","May 2027 hold many gentle moments worth remembering."],
+    Minimal:["Happy New Year.","Wishing you a good 2027."],
+    Playful:["3, 2, 1, confetti!","A fresh year and no spoilers. May it be full of good surprises."],
+    Poetic:["A clean page under winter stars.","May the new year write kindly upon it."],
+    Gratitude:["Thank you, and happy New Year.","May 2027 return some of the goodness you give."],
+    Formal:["Season's greetings.","With best wishes for a healthy and successful 2027."]
+  }).forEach(([style,copy])=>{finaleCopy[style]["New Year"]=copy;});
   function buildGalaxy(galaxy,data={}) {
     galaxy.querySelectorAll(".galaxy-star").forEach(star=>star.remove());
     const density={Heartfelt:42,Romantic:48,Minimal:14,Playful:70,Poetic:58,Gratitude:32,Formal:20};
@@ -1051,7 +1116,8 @@ a{color:inherit}
     journey.dataset.occasion=occasion;
     journey.dataset.style=style;
     setText(prefix+"FeelKicker",data.to?"A FINAL MOMENT FOR "+data.to.toLocaleUpperCase():"A FINAL MOMENT FOR YOU");
-    setText(prefix+"FeelTitle",copy[0]);
+    const title=$(prefix+"FeelTitle");title.textContent="";
+    copy[0].split(" ").forEach((word,i)=>{const s=document.createElement("span");s.className="w";s.textContent=word;s.style.animationDelay=(.3+i*.15)+"s";title.append(s," ");});
     setText(prefix+"FeelCopy",copy[1]);
     const orb=$(prefix+"FeelOrb");
     orb.style.display="block";
@@ -1099,6 +1165,50 @@ a{color:inherit}
   }
   $("recipientEnvelope").addEventListener("click",()=>openEnvelope($("recipientEnvelope"),$("recipientPaper"),$("recipientHint")));
   $("recipientEnvelope").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("recipientEnvelope").click();}});
+  $("saveKeepsake").addEventListener("click",()=>{
+    const d=window.recipientLetter; if(!d)return;
+    const c=document.createElement("canvas"),x=c.getContext("2d"),W=1080,ny=d.occasion==="New Year",body="38px Georgia, serif";
+    x.font=body;
+    const wrap=text=>{const out=[];text.split("\n").forEach(par=>{let line="";par.split(/(\s+)/).forEach(word=>{
+      if(x.measureText(line+word).width<=840){line+=word;return;}
+      if(line.trim()){out.push(line.trim());line="";}
+      for(const ch of word.trimStart()){if(x.measureText(line+ch).width>840){out.push(line);line="";}line+=ch;}
+    });out.push(line.trim());});return out;};
+    const lines=[...wrap(getLetterFraming(d).opening),"",...wrap(d.message),"",...wrap(buildSignature(d))];
+    c.width=W;c.height=Math.max(1350,400+lines.length*60);
+    x.fillStyle=ny?"#9e3342":"#e8dfd5";x.fillRect(0,0,W,c.height);
+    x.fillStyle="#fffbf0";x.fillRect(50,50,W-100,c.height-100);
+    x.fillStyle="#8a6a1f";x.textAlign="center";x.font="30px Georgia, serif";
+    x.fillText(ny?"❄ Happy New Year 2027 ❄":"✦",W/2,140);
+    x.fillText("Made with ENVELOPE",W/2,c.height-100);
+    x.textAlign="left";x.fillStyle="#292725";x.font=body;
+    lines.forEach((l,i)=>x.fillText(l,120,240+i*60));
+    c.toBlob(blob=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="envelope-letter.png";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast("Your picture is downloading.");});
+  });
+  // New Year home page: lights, golden snow, countdown and an envelope that opens.
+  const add=(parent,tag,cls)=>{const n=document.createElement(tag);if(cls)n.className=cls;parent.appendChild(n);return n;};
+  const lights=document.createElement("div");lights.className="lights";home.prepend(lights);
+  for(let i=0;i<22;i++)add(lights,"i");
+  const hero=document.querySelector(".hero");
+  for(let i=0;i<18;i++){const f=add(hero,"span","flake");f.textContent="❄";f.style.cssText=`left:${(i*53)%98}%;font-size:${9+i%4*4}px;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.3}s`;}
+  const count=document.createElement("div");count.className="countdown";$("heroCreate").after(count);
+  (function tick(){
+    const s=Math.floor((new Date(2027,0,1)-Date.now())/1000);
+    if(s<=0){count.textContent="Happy New Year 2027!";return;}
+    count.innerHTML=[[Math.floor(s/86400),"days"],[Math.floor(s/3600)%24,"hours"],[Math.floor(s/60)%60,"minutes"],[s%60,"seconds"]].map(([n,l])=>`<span><b>${String(n).padStart(2,"0")}</b>${l}</span>`).join("");
+    setTimeout(tick,1000);
+  })();
+  const scene=document.querySelector(".envelope-scene");
+  const note=document.createElement("div");note.className="ny-note";note.textContent="May 2027 be kind to you.";
+  scene.querySelector(".back").after(note);
+  scene.setAttribute("role","button");scene.tabIndex=0;scene.setAttribute("aria-label","Open the New Year envelope");
+  document.querySelector(".floating-caption").textContent="Tap the envelope.";
+  scene.addEventListener("click",()=>{
+    if(!scene.classList.toggle("opened"))return;
+    for(let i=0;i<30;i++){const p=add(scene,"span","spark"),t=i*Math.PI/15,r=110+i%3*40;
+      p.style.cssText=`--dx:${Math.cos(t)*r}px;--dy:${Math.sin(t)*r}px;background:${["#e9a93b","#d9535f","#f4c66a"][i%3]}`;setTimeout(()=>p.remove(),1400);}
+  });
+  scene.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();scene.click();}});
   function loadFromHash() {
     const match=location.hash.match(/^#letter=([^&]+)$/);
     if(!match)return false;
